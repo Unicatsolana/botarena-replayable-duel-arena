@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">BA</div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Sealed-bid delivery duels · replayable from the seed</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Screens">
+    <button data-screen="arena" class="active">Arena</button>
+    <button data-screen="replay">Replay</button>
+    <button data-screen="leaderboard">Leaderboard</button>
+    <button data-screen="compare">Version compare</button>
+    <button data-screen="developer">Developer</button>
+  </nav>
+  <div class="seed-chip" id="seed-chip" title="Current duel seed and log hash"></div>
+</header>
+
+<div class="rules-strip" aria-label="Duel rules">
+  <span><b>30</b> orders</span><span>size <b>1–5</b> units</span><span>ceiling <b>8–28</b> pts</span>
+  <span>cost <b>3</b> pts/unit</span><span>capacity <b>24</b> each</span>
+  <span>bid valid only <b>above cost</b>, <b>not above ceiling</b></span>
+  <span><b>lowest</b> valid bid wins</span><span>tie → <b>Seat 1</b> priority</span>
+  <span>winner earns <b>bid − cost</b></span><span>same orders twice, <b>seats swapped</b></span>
+</div>
+
+<main id="app"></main>
+
+<footer class="foot">
+  Deterministic engine: same seed + same two bots = same duel log, every time.
+  Bot interface <code>decideBid(state) → bid | null</code> · JSON log export/import on the Developer screen.
+</footer>
+<script type="module" src="src/arena-app.js"></script>
+</body>
+</html>
